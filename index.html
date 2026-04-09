@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rumah Sate Premium — Menu Sate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <div class="brand">
+        <h1>RUMAH SATE</h1>
+        <span class="tag">Premium Satay House</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#booking" class="btn-circle outline">BOOKING</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn-circle theme-toggle" id="themeToggle" title="Toggle theme">☀</button>
+        <button class="btn-circle menu-btn" id="menuToggle">MENU</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <img class="hero-img" src="assets/sate-hero.svg" alt="Gambar Sate">
+      <div class="hero-content container">
+        <h2 class="eyebrow">Authentic • Smoky • Bold</h2>
+        <h3 class="hero-title">Sate Dengan Cita Rasa Tinggi</h3>
+        <p class="hero-sub">Menu spesial pilihan — tekstur empuk, bumbu khas, dipanggang sempurna.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn-primary">Lihat Menu</a>
+          <button class="btn-circle accent" id="openBooking">BOOKING</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section container" id="menu">
+      <header class="section-header">
+        <h4>Menu Unggulan</h4>
+        <p>Semua menu adalah variasi sate premium kami.</p>
+      </header>
+
+      <div class="menu-grid">
+        <article class="card large">
+          <img src="assets/sate-1.svg" alt="Sate Ayam">
+          <div class="card-body">
+            <h5>Sate Ayam</h5>
+            <p>Potongan ayam empuk, bumbu kacang klasik, kecap dan sambal pilihan.</p>
+            <div class="meta">
+              <span class="price">Rp35.000</span>
+              <button class="btn-order">Pesan</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/sate-2.svg" alt="Sate Kambing">
+          <div class="card-body">
+            <h5>Sate Kambing</h5>
+            <p>Daging kambing pilihan, bumbu khas rempah, tekstur lembut.</p>
+            <div class="meta">
+              <span class="price">Rp45.000</span>
+              <button class="btn-order">Pesan</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/sate-3.svg" alt="Sate Padang">
+          <div class="card-body">
+            <h5>Sate Padang</h5>
+            <p>Sate dengan kuah kental khas Padang, pedas dan gurih.</p>
+            <div class="meta">
+              <span class="price">Rp40.000</span>
+              <button class="btn-order">Pesan</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/sate-4.svg" alt="Sate Taichan">
+          <div class="card-body">
+            <h5>Sate Taichan</h5>
+            <p>Minimalis, garam+jeruk nipis, pedas menyengat, panggangan asap.</p>
+            <div class="meta">
+              <span class="price">Rp30.000</span>
+              <button class="btn-order">Pesan</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/sate-1.svg" alt="Sate Kulit">
+          <div class="card-body">
+            <h5>Sate Kulit</h5>
+            <p>Renyah di luar, kenyal di dalam — favorit untuk cemilan dan lauk.</p>
+            <div class="meta">
+              <span class="price">Rp25.000</span>
+              <button class="btn-order">Pesan</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-info">
+          <h4>Reservasi &amp; Booking</h4>
+          <p>Pesan meja atau catering untuk acara spesial. Isi form untuk konfirmasi cepat.</p>
+          <ul>
+            <li>Kapastias VIP dan private seating</li>
+            <li>Pilihan paket untuk event</li>
+            <li>Konfirmasi via email / telepon</li>
+          </ul>
+          <button class="btn-primary-outline" id="openBooking2">Buat Reservasi</button>
+        </div>
+        <form class="booking-form" id="bookingForm" action="submit_booking.php" method="POST">
+          <input type="hidden" name="source" value="web">
+          <label>Nama
+            <input type="text" name="name" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" required>
+          </label>
+          <label>Tanggal & Waktu
+            <input type="datetime-local" name="datetime" required>
+          </label>
+          <label>Jumlah Orang
+            <input type="number" name="people" min="1" value="2" required>
+          </label>
+          <label>Catatan
+            <textarea name="notes" rows="3" placeholder="Permintaan khusus..."></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Kirim</button>
+            <button type="button" class="btn-circle outline" id="closeBooking">Tutup</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-section container" id="contact">
+      <h4>Kontak</h4>
+      <div class="contact-grid">
+        <div>
+          <p><strong>Alamat</strong><br>Jl. Sate No. 8, Jakarta</p>
+          <p><strong>Telepon</strong><br>+62 812 3456 7890</p>
+          <p><strong>Email</strong><br>reservasi@rumahsate.id</p>
+        </div>
+        <div class="socials">
+          <p><strong>Ikuti Kami</strong></p>
+          <div class="icons">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">TikTok</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Rumah Sate • All rights reserved</span>
+      <a href="#contact">Hubungi kami</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
